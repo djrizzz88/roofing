@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redland Roofing | Trusted Roofing Company in Berkshire</title>
+  <meta
+    name="description"
+    content="Premium roofing website template inspired by the provided screenshot. Built with HTML, CSS and JavaScript."
+  />
+  <style>
+    :root {
+      --navy: #071737;
+      --navy-2: #0b1f4d;
+      --navy-3: #081229;
+      --red: #e10600;
+      --red-dark: #b80400;
+      --white: #ffffff;
+      --off: #f5f6f8;
+      --muted: #6a7386;
+      --line: rgba(0,0,0,0.08);
+      --shadow: 0 16px 45px rgba(0, 0, 0, 0.12);
+      --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.18);
+      --container: 1180px;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --transition: 220ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--off);
+      color: #111;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 70px 0;
+    }
+
+    .section-sm {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .section-title-light {
+      color: #fff;
+    }
+
+    .section-subtitle {
+      margin-top: 14px;
+      color: var(--muted);
+      max-width: 70ch;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--red);
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(225, 6, 0, 0.22);
+    }
+
+    .btn-dark {
+      background: linear-gradient(180deg, #112451, #071737);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(7, 23, 55, 0.24);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #111;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* Header */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-size: 12px;
+    }
+
+    .topbar-inner {
+      min-height: 46px;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topbar-left,
+    .topbar-mid,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left span,
+    .topbar-mid span,
+    .topbar-right span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #223;
+      font-weight: 700;
+    }
+
+    .rating-stars {
+      color: #f5b301;
+      letter-spacing: 0.1em;
+    }
+
+    .site-header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .logo-mark {
+      width: 64px;
+      height: 46px;
+      position: relative;
+      background: linear-gradient(180deg, #fff, #f0f0f0);
+      clip-path: polygon(0 100%, 14% 58%, 23% 66%, 34% 36%, 48% 51%, 64% 15%, 76% 35%, 89% 3%, 100% 25%, 100% 100%);
+      border-bottom: 6px solid var(--red);
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,0.08);
+    }
+
+    .logo-text strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-text small {
+      display: block;
+      font-size: 9px;
+      margin-top: 3px;
+      letter-spacing: 0.16em;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffb3b3;
+    }
+
+    .header-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-left: 1px solid rgba(255,255,255,0.1);
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .header-cta {
+      min-width: 156px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .mobile-panel {
+      display: none;
+      padding: 0 0 16px;
+    }
+
+    .mobile-panel.open {
+      display: block;
+    }
+
+    .mobile-panel nav {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mobile-panel a {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(rgba(5, 18, 44, 0.72), rgba(5, 18, 44, 0.72)),
+        linear-gradient(120deg, rgba(20, 45, 95, 0.6), rgba(4, 12, 28, 0.6)),
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.12), transparent 20%),
+        linear-gradient(135deg, #35527a, #0b1f4d 55%, #0a1631);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          155deg,
+          rgba(255,255,255,0.05) 0 4px,
+          transparent 4px 22px
+        );
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 34px;
+      align-items: center;
+      min-height: 520px;
+      padding: 52px 0;
+    }
+
+    .hero-copy {
+      max-width: 580px;
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 0.96;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-points {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .hero-points li {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      align-items: start;
+      font-size: 15px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .hero-points li::before {
+      content: "☑";
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 400px;
+    }
+
+    .roof-worker-scene {
+      height: 100%;
+      min-height: 400px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        radial-gradient(circle at 68% 28%, rgba(80,160,255,0.4), transparent 12%),
+        linear-gradient(145deg, #3d5d88 0%, #1f3f6f 36%, #15315d 60%, #10274d 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .roof-worker-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          160deg,
+          rgba(255,255,255,0.10) 0 2px,
+          transparent 2px 18px
+        );
+      opacity: 0.22;
+    }
+
+    .roof-worker-scene::after {
+      content: "";
+      position: absolute;
+      right: 40px;
+      top: 28px;
+      width: 260px;
+      height: 300px;
+      border-radius: 140px 140px 50px 50px;
+      background:
+        radial-gradient(circle at 60% 20%, #1197ff 0 11%, transparent 12%),
+        radial-gradient(circle at 50% 24%, #fff 0 14%, transparent 15%),
+        linear-gradient(180deg, #18a1ff 0 15%, #0f5ea9 16% 22%, #6fd247 23% 55%, #263238 56% 100%);
+      transform: rotate(18deg);
+      filter: brightness(0.96);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.24);
+      opacity: 0.95;
+    }
+
+    .hero-arrow {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      z-index: 3;
+      font-weight: 900;
+    }
+
+    .hero-arrow.right {
+      left: auto;
+      right: 18px;
+    }
+
+    /* Intro section */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .intro-copy h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 0.96;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .intro-copy p {
+      margin-top: 14px;
+      color: #394254;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .bullet-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .bullet-list li {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #263141;
+    }
+
+    .bullet-list li::before {
+      content: "◆";
+      color: var(--red);
+      font-size: 10px;
+      margin-top: 7px;
+    }
+
+    .intro-image {
+      min-height: 360px;
+      border-radius: 2px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)),
+        linear-gradient(145deg, #8cb7df 0 26%, #d8e7f4 27% 39%, #d76d4a 40% 56%, #efe5db 57% 74%, #7a9c56 75% 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border: 8px solid #fff;
+    }
+
+    .intro-image::before {
+      content: "";
+      position: absolute;
+      inset: 36px 32px auto auto;
+      width: 210px;
+      height: 120px;
+      background:
+        repeating-linear-gradient(
+          -25deg,
+          #a1622f 0 9px,
+          #d8d0c6 9px 18px
+        );
+      transform: skewX(-16deg);
+      opacity: 0.95;
+    }
+
+    /* Logo row */
+    .logos-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 18px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-chip {
+      padding: 16px 10px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 10px;
+      font-weight: 900;
+      color: #4e5565;
+      box-shadow: var(--shadow);
+      min-height: 66px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Red CTA bands */
+    .cta-band {
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+
+    .cta-band p {
+      margin: 14px auto 0;
+      max-width: 72ch;
+      color: rgba(255,255,255,0.94);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .cta-band .btn {
+      margin-top: 22px;
+    }
+
+    /* Services gallery */
+    .dark-section {
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.04), transparent 18%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,0.03), transparent 18%),
+        linear-gradient(180deg, #03112b, #021027 100%);
+      color: #fff;
+    }
+
+    .dark-section .section-subtitle {
+      color: rgba(255,255,255,0.76);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .service-card {
+      background: #fff;
+      color: #111;
+      border-radius: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.16);
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .service-image {
+      height: 155px;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.15), transparent),
+        linear-gradient(135deg, #7b4a2e, #d6d2cb 45%, #8b5b3c 46%, #9ea7b0 100%);
+      overflow: hidden;
+    }
+
+    .service-card:nth-child(2) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent), linear-gradient(135deg, #5b5b5b, #a7a7a7 50%, #3b3b3b 100%);
+    }
+
+    .service-card:nth-child(3) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent), linear-gradient(135deg, #c06e38, #f0d1a7 42%, #c77839 43%, #9b6a47 100%);
+    }
+
+    .service-card:nth-child(4) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent), linear-gradient(135deg, #52565a, #7f8d98 40%, #43474b 100%);
+    }
+
+    .service-card:nth-child(5) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent), linear-gradient(135deg, #7f868f, #2a2d31 50%, #4b4f54 100%);
+    }
+
+    .service-card:nth-child(6) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent), linear-gradient(135deg, #dbe5f2, #9cb2d0 50%, #7890b1 100%);
+    }
+
+    .service-card:nth-child(7) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent), linear-gradient(135deg, #8c939d, #dce0e8 35%, #7b818a 36%, #4a4f57 100%);
+    }
+
+    .service-card:nth-child(8) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent), linear-gradient(135deg, #6a452d, #a86f45 35%, #e4d2b9 36%, #8f5d37 100%);
+    }
+
+    .service-card:nth-child(9) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent), linear-gradient(135deg, #7abde3, #d2eef9 50%, #4f7f8f 100%);
+    }
+
+    .service-card:nth-child(10) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), transparent), linear-gradient(135deg, #c58253, #e4b68d 50%, #874a27 100%);
+    }
+
+    .service-card:nth-child(11) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent), linear-gradient(135deg, #d4d0cc, #f6f5f4 45%, #a98b75 46%, #7d6557 100%);
+    }
+
+    .service-card:nth-child(12) .service-image {
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent), linear-gradient(135deg, #9e7c58, #dfd3c7 40%, #735c46 100%);
+    }
+
+    .service-label {
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .service-label span:last-child {
+      color: #000;
+      font-weight: 900;
+    }
+
+    /* Areas */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .areas-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 24px;
+      margin-top: 22px;
+    }
+
+    .areas-list li {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #1e2a3b;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .areas-list li::before {
+      content: "▣";
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    /* Image-text split */
+    .split-feature {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .feature-image {
+      min-height: 340px;
+      border-radius: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.14), transparent),
+        linear-gradient(145deg, #8ec4ef 0 26%, #d7e1ec 27% 39%, #9b6b43 40% 56%, #ede3d7 57% 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border: 8px solid #fff;
+    }
+
+    .feature-image::after {
+      content: "";
+      position: absolute;
+      inset: 30px 40px 40px 40px;
+      background:
+        repeating-linear-gradient(
+          -32deg,
+          #92643f 0 14px,
+          #ded6c9 14px 28px
+        );
+      clip-path: polygon(4% 100%, 18% 26%, 46% 0%, 82% 24%, 95% 100%);
+      opacity: 0.95;
+    }
+
+    .feature-copy ul {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-copy li {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      color: #263141;
+      line-height: 1.7;
+    }
+
+    .feature-copy li::before {
+      content: "✔";
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    /* Service buttons */
+    .service-tags {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .tag-card {
+      border: 2px solid rgba(7,23,55,0.16);
+      background: #fff;
+      min-height: 62px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: #10213d;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .tag-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--red);
+    }
+
+    .tag-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      flex: 0 0 auto;
+    }
+
+    /* Reviews */
+    .reviews-strip {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .reviews-summary {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .reviews-summary .big {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .review-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .review-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    .review-name {
+      font-weight: 900;
+      color: #1a2230;
+    }
+
+    .review-date {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .review-stars {
+      color: #f4b400;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .review-card p {
+      color: #445063;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Contact */
+    .contact-section {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05), transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.04), transparent 18%),
+        linear-gradient(180deg, #0c1d47, #071737);
+      color: #fff;
+    }
+
+    .contact-panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-lg);
+      border-radius: 0;
+      padding: 24px;
+      margin-top: 28px;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .contact-card {
+      min-height: 96px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+    }
+
+    .contact-icon {
+      width: 54px;
+      height: 54px;
+      background: rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex: 0 0 auto;
+    }
+
+    .contact-card h4 {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 4px;
+    }
+
+    .contact-card strong {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .field,
+    .select,
+    textarea.field {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.95);
+      color: #111;
+      padding: 12px 14px;
+      outline: none;
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .field:focus,
+    .select:focus,
+    textarea.field:focus {
+      border-color: rgba(225, 6, 0, 0.6);
+      box-shadow: 0 0 0 4px rgba(225, 6, 0, 0.14);
+    }
+
+    textarea.field {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-meta {
+      color: rgba(255,255,255,0.84);
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .captcha-box {
+      width: 220px;
+      height: 76px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+      display: grid;
+      place-items: center;
+      color: #445063;
+      font-size: 14px;
+    }
+
+    .success-message {
+      display: none;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #d6ffef;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #03112b;
+      color: #fff;
+      padding: 46px 0 18px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .footer-col p,
+    .footer-col li,
+    .footer-col a {
+      color: rgba(255,255,255,0.76);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-logo-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-badges {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-badge {
+      background: #fff;
+      color: #2d3240;
+      font-weight: 900;
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .map-box {
+      min-height: 220px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)),
+        linear-gradient(135deg, #d3ecfa, #9fd1f3 35%, #b1d886 36%, #f4efde 60%, #8ec3e6 100%);
+      border: 8px solid #fff;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-box::after {
+      content: "Map Area";
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      background: rgba(255,255,255,0.86);
+      color: #1f2b3f;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,0.64);
+      font-size: 13px;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.72s ease, transform 0.72s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .logos-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .service-tags,
+      .areas-list,
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reviews-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .topbar-inner {
+        grid-template-columns: 1fr;
+        padding: 10px 0;
+      }
+
+      .header-inner {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .nav-links,
+      .header-phone,
+      .header-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .hero-grid,
+      .intro-grid,
+      .areas-grid,
+      .split-feature,
+      .contact-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .service-tags {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .review-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .section,
+      .section-sm {
+        padding: 54px 0;
+      }
+
+      .container {
+        width: min(calc(100% - 20px), var(--container));
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .logos-row,
+      .services-grid,
+      .areas-list,
+      .service-tags,
+      .footer-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .intro-copy {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span>⚙ Fladient-style premium roofing layout</span>
+        <span>🔒 Fully insured</span>
+      </div>
+      <div class="topbar-mid">
+        <span>📍 Berkshire, UK</span>
+        <span>🟢 Checkatrade approved</span>
+      </div>
+      <div class="topbar-right">
+        <span><span class="rating-stars">★★★★★</span> 5.0 rating</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#home" class="logo" aria-label="Redland Roofing home">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">
+            <strong>Redland</strong>
+            <small>100% Berkshire Roofing Company</small>
+          </span>
+        </a>
+
+        <ul class="nav-links" aria-label="Primary navigation">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#areas">Areas We Cover</a></li>
+          <li><a href="#repairs">Roofing Repairs</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+
+        <div class="header-phone">☎ 0800 453 212</div>
+
+        <a href="#contact" class="btn btn-red header-cta">Get Free Quote</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobilePanel" aria-label="Toggle menu">☰</button>
+      </div>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#areas">Areas We Cover</a>
+          <a href="#repairs">Roofing Repairs</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow" style="color:#fff;">Emergency roofing specialists</div>
+          <h1 class="hero-title">Trusted Roofing Company In Berkshire</h1>
+
+          <ul class="hero-points">
+            <li>Emergency roof repairs with rapid local response.</li>
+            <li>New roof installations, flat roofs, tiles, slate and leadwork.</li>
+            <li>Fully insured, highly rated and trusted across Berkshire.</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-red">Get Your Free Roofing Estimate Today</a>
+            <a href="#services" class="btn btn-light">View Services</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-arrow">‹</div>
+          <div class="hero-arrow right">›</div>
+          <div class="roof-worker-scene"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container intro-grid">
+        <div class="intro-copy reveal">
+          <div class="eyebrow">Trusted roofers across Berkshire</div>
+          <h2>Trusted Roofers Across Berkshire</h2>
+          <p>
+            We are a reliable local roofing company helping homeowners and property managers with
+            roof repairs, new roofs, tiled roofs, slate roofing, guttering, leadwork and emergency callouts.
+          </p>
+          <p>
+            Our premium roofing service is built around fast communication, honest advice, and
+            workmanship that lasts. Whether you need urgent repairs or a full replacement, we deliver
+            professional results with clear pricing and dependable support.
+          </p>
+
+          <ul class="bullet-list">
+            <li>Responsive local roofers with fast turnaround.</li>
+            <li>All major domestic roofing work covered.</li>
+            <li>Clean workmanship and professional communication.</li>
+            <li>Free quotations with no-obligation site visits.</li>
+          </ul>
+
+          <div style="margin-top: 18px;">
+            <a href="#contact" class="btn btn-red">Call Now For A Free Roofing Estimate</a>
+          </div>
+        </div>
+
+        <div class="intro-image reveal" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="logos-row reveal">
+          <div class="logo-chip">NFRC</div>
+          <div class="logo-chip">Andura</div>
+          <div class="logo-chip">Cure It</div>
+          <div class="logo-chip">Marley</div>
+          <div class="logo-chip">Redland</div>
+          <div class="logo-chip">Velux</div>
+          <div class="logo-chip">BBA</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm cta-band">
+      <div class="container reveal">
+        <h2>Need A Roofer Urgently?</h2>
+        <p>
+          If you need a roofer in Berkshire right away, call today. We handle urgent roof issues,
+          leaks, storm damage and emergency repairs with a fast local response.
+        </p>
+        <a href="#contact" class="btn btn-light">Roof Emergency? Call Us Now On 0800 453 212</a>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="services">
+      <div class="container">
+        <div class="reveal" style="text-align:center;">
+          <div class="eyebrow" style="justify-content:center; color:#fff;">Our expert services</div>
+          <h2 class="section-title section-title-light">Roofing Services In Berkshire</h2>
+          <p class="section-subtitle" style="margin-left:auto; margin-right:auto;">
+            From pitched roofs and flat roofing to chimney work, fascias, soffits and guttering,
+            we provide complete roofing solutions for residential properties.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Tile Roofs</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Slate Roofs</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Flat Roofs</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Roofing Repairs</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Lead Roofing</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Roof Inspections</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Roof Repairs</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Chimney Repairs</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Roof Maintenance</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Fascias & Soffits</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>Gutter Repairs</span><span>↗</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image"></div>
+            <div class="service-label"><span>uPVC</span><span>↗</span></div>
+          </article>
+        </div>
+
+        <div style="text-align:center; margin-top: 24px;" class="reveal">
+          <a href="#contact" class="btn btn-red">Looking For A Roof In Berkshire? Talk To Us Today</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="areas">
+      <div class="container areas-grid">
+        <div class="reveal">
+          <div class="eyebrow">Local roofing company serving Berkshire</div>
+          <h2 class="section-title">Local Roofing Company Serving Berkshire</h2>
+          <p class="section-subtitle">
+            We proudly work across Berkshire and nearby locations. If you are looking for a local roofer,
+            our team can visit, inspect and provide a clear recommendation for your roofing issue.
+          </p>
+
+          <ul class="areas-list">
+            <li>Reading</li>
+            <li>Windsor</li>
+            <li>Slough</li>
+            <li>Bracknell</li>
+            <li>Newbury</li>
+            <li>Maidenhead</li>
+            <li>Wokingham</li>
+            <li>Ascot</li>
+            <li>Thatcham</li>
+            <li>Crowthorne</li>
+            <li>Woodley</li>
+            <li>Tilehurst</li>
+            <li>Earley</li>
+            <li>Sandhurst</li>
+            <li>Binfield</li>
+            <li>Hungerford</li>
+            <li>Lambourn</li>
+            <li>Sunningdale</li>
+          </ul>
+
+          <div style="margin-top: 22px;">
+            <a href="#contact" class="btn btn-red">Looking For A Roofer In Berkshire? Call Us Now</a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="card" style="padding: 24px;">
+            <h3 style="font-size: 24px; font-weight: 900; text-transform: uppercase; color: var(--navy);">
+              You're In Good Hands
+            </h3>
+            <p class="section-subtitle" style="margin-top: 10px;">
+              Reliable roofing specialists with responsive communication, quality workmanship and
+              professional local service.
+            </p>
+            <div style="margin-top: 18px;">
+              <a href="#contact" class="btn btn-dark">Roof Repair Call Us On 0800 453 212</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm cta-band">
+      <div class="container reveal">
+        <h2>You're In Good Hands</h2>
+        <p>
+          Make the right call and speak to a roofing team that values quality, speed and long-lasting workmanship.
+        </p>
+        <a href="#contact" class="btn btn-light">Why Choose Us? Talk To A Roofer Today</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-feature">
+        <div class="feature-image reveal" aria-hidden="true"></div>
+
+        <div class="feature-copy reveal">
+          <div class="eyebrow">Why choose us</div>
+          <h2 class="section-title">Why Choose Us For Your Roof Repairs In Berkshire?</h2>
+          <p class="section-subtitle">
+            We combine expert roofing knowledge with dependable local service. Our work is designed to
+            protect your property, improve roof performance and give you peace of mind.
+          </p>
+
+          <ul>
+            <li>Fast local response for urgent roofing issues.</li>
+            <li>Experienced roofers covering all major roof types.</li>
+            <li>Clear quotes and honest roofing advice.</li>
+            <li>High-standard workmanship using proven materials.</li>
+            <li>Reliable communication from inspection to completion.</li>
+          </ul>
+
+          <div style="margin-top: 22px;">
+            <a href="#contact" class="btn btn-red">Need Roof Repairs In Berkshire? Get A Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="repairs">
+      <div class="container">
+        <div class="reveal" style="text-align:center;">
+          <div class="eyebrow" style="justify-content:center;">Professional roofing repairs</div>
+          <h2 class="section-title">Professional Roof Repairs In Berkshire</h2>
+          <p class="section-subtitle" style="margin-left:auto; margin-right:auto;">
+            We offer targeted repair services for common roofing issues including leaks, broken tiles,
+            flashing, gutters, chimney damage and more.
+          </p>
+        </div>
+
+        <div class="service-tags">
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Tile Roof Repairs</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Roof Inspections</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Flat Roofing</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Leadwork</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Roof Cleaning</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Gutter Repairs</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Fascia Repairs</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Slate Roofing</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> New Roofs</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Emergency Repairs</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> Chimney Repairs</div>
+          <div class="tag-card reveal"><span class="tag-icon">✔</span> uPVC, Soffits & Leadwork</div>
+        </div>
+
+        <div style="text-align:center; margin-top: 22px;" class="reveal">
+          <a href="#contact" class="btn btn-red">Need Roof Repairs? Call 0800 453 212</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm cta-band">
+      <div class="container reveal">
+        <h2>Need A Roofer In Berkshire?</h2>
+        <p>
+          Talk to a nearby Berkshire roofer. From urgent leaks to planned roof works, we are ready to help.
+        </p>
+        <a href="#contact" class="btn btn-light">Roof Repairs 24/7? Call The Experts Today</a>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container reviews-strip">
+        <div class="reviews-summary reveal">
+          <div class="muted" style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;">Google Reviews</div>
+          <div class="big">5.0</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="section-subtitle" style="margin-top: 8px;">
+            Highly rated by local homeowners for roof repairs, communication and reliability.
+          </p>
+        </div>
+
+        <div class="review-cards">
+          <article class="review-card reveal">
+            <div class="review-head">
+              <div>
+                <div class="review-name">Sarah Mitchell</div>
+                <div class="review-date">2 weeks ago</div>
+              </div>
+              <div>🟢</div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p>
+              Very professional team. They came out quickly, identified the leak and repaired it
+              properly. Clear pricing and great communication throughout.
+            </p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-head">
+              <div>
+                <div class="review-name">James Carter</div>
+                <div class="review-date">1 month ago</div>
+              </div>
+              <div>🟢</div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p>
+              Needed urgent work after storm damage and they responded fast. The roof now looks excellent.
+              I would definitely recommend them.
+            </p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-head">
+              <div>
+                <div class="review-name">Rebecca Nolan</div>
+                <div class="review-date">3 weeks ago</div>
+              </div>
+              <div>🟢</div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+            <p>
+              Friendly, punctual and clearly experienced. They explained everything and completed the
+              repair to a very high standard.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="reveal" style="text-align:center;">
+          <div class="eyebrow" style="justify-content:center; color:#fff;">Get in touch</div>
+          <h2 class="section-title section-title-light">Contact Our Roofer In Berkshire</h2>
+          <p class="section-subtitle" style="margin-left:auto; margin-right:auto;">
+            Request a free quote, book a roof inspection, or call for urgent roofing repairs.
+          </p>
+        </div>
+
+        <div class="contact-panel reveal">
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h4>Call our roofing team</h4>
+                <strong>0800 453 212</strong>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">✉</div>
+              <div>
+                <h4>Email us today</h4>
+                <strong>hello@redlandroofing.co.uk</strong>
+              </div>
+            </div>
+
+            <div class="contact-card" style="background: linear-gradient(180deg, var(--red), var(--red-dark)); border-color: rgba(255,255,255,0.08);">
+              <div class="contact-icon" style="background: rgba(255,255,255,0.14);">🚨</div>
+              <div>
+                <h4 style="color: rgba(255,255,255,0.82);">Need a roofer?</h4>
+                <strong>7 Days A Week, 24/7 Emergency Response</strong>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <input class="field" id="firstName" name="firstName" type="text" placeholder="First name" required />
+              <input class="field" id="lastName" name="lastName" type="text" placeholder="Last name" required />
+            </div>
+
+            <div class="form-row">
+              <input class="field" id="phone" name="phone" type="tel" placeholder="Phone number" required />
+              <input class="field" id="email" name="email" type="email" placeholder="Email address" required />
+            </div>
+
+            <div class="form-row">
+              <input class="field" id="postcode" name="postcode" type="text" placeholder="Postcode" />
+              <select class="select" id="serviceType" name="serviceType">
+                <option value="">Select service</option>
+                <option>Roof Repair</option>
+                <option>Flat Roofing</option>
+                <option>New Roof</option>
+                <option>Guttering</option>
+                <option>Leadwork</option>
+                <option>Emergency Callout</option>
+              </select>
+            </div>
+
+            <textarea class="field" id="message" name="message" placeholder="Tell us about your roofing issue..." required></textarea>
+
+            <div class="form-meta">
+              By submitting this form you agree to be contacted regarding your roofing enquiry.
+            </div>
+
+            <div class="captcha-box">I’m not a robot</div>
+
+            <div style="text-align:center;">
+              <button type="submit" class="btn btn-red">Send</button>
+            </div>
+
+            <div class="success-message" id="successMessage">
+              Your roofing enquiry has been captured successfully. This is a front-end demo confirmation.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#home" class="logo" style="margin-bottom: 14px;">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span class="logo-text">
+              <strong>Redland</strong>
+              <small>100% Berkshire Roofing Company</small>
+            </span>
+          </a>
+          <p>
+            Local roofing specialists serving Berkshire with repairs, replacements, flat roofs,
+            leadwork, guttering, fascias and emergency response.
+          </p>
+
+          <div class="mini-logo-box">
+            <div style="font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.86); text-transform: uppercase; letter-spacing: 0.08em;">
+              Contact Details
+            </div>
+            <p>☎ 0800 453 212</p>
+            <p>✉ hello@redlandroofing.co.uk</p>
+            <p>📍 Berkshire, United Kingdom</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Areas We Cover</h4>
+          <div class="footer-links">
+            <a href="#">Reading</a>
+            <a href="#">Windsor</a>
+            <a href="#">Slough</a>
+            <a href="#">Bracknell</a>
+            <a href="#">Wokingham</a>
+            <a href="#">Maidenhead</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Brands</h4>
+          <div class="footer-badges">
+            <div class="footer-badge">Google</div>
+            <div class="footer-badge">MyBuilder</div>
+            <div class="footer-badge">bark</div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Local Roofing Map</h4>
+          <div class="map-box"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>You searched “local roofer in Berkshire”</div>
+        <div>© 2026 Redland Roofing. Built with HTML, CSS & JavaScript.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById("menuToggle");
+      const mobilePanel = document.getElementById("mobilePanel");
+      const allLinks = document.querySelectorAll('a[href^="#"]');
+      const revealItems = document.querySelectorAll(".reveal");
+      const form = document.getElementById("contactForm");
+      const successMessage = document.getElementById("successMessage");
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const sections = document.querySelectorAll("main section[id]");
+
+      if (menuToggle && mobilePanel) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = mobilePanel.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+          menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+      }
+
+      allLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          if (mobilePanel) {
+            mobilePanel.classList.remove("open");
+          }
+          if (menuToggle) {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+          }
+        });
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+
+      function setActiveLink() {
+        let currentId = "home";
+
+        sections.forEach((section) => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= 140 && rect.bottom >= 140) {
+            currentId = section.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+        });
+      }
+
+      window.addEventListener("scroll", setActiveLink, { passive: true });
+      setActiveLink();
+
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const requiredFields = [
+            document.getElementById("firstName"),
+            document.getElementById("lastName"),
+            document.getElementById("phone"),
+            document.getElementById("email"),
+            document.getElementById("message")
+          ];
+
+          let valid = true;
+
+          requiredFields.forEach((field) => {
+            const value = field.value.trim();
+            if (!value) {
+              field.style.borderColor = "rgba(225,6,0,0.72)";
+              valid = false;
+            } else {
+              field.style.borderColor = "rgba(255,255,255,0.16)";
+            }
+          });
+
+          const email = document.getElementById("email");
+          const emailValue = email.value.trim();
+          const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(emailValue);
+
+          if (emailValue && !emailValid) {
+            email.style.borderColor = "rgba(225,6,0,0.72)";
+            valid = false;
+          }
+
+          if (!valid) {
+            successMessage.classList.remove("show");
+            return;
+          }
+
+          form.reset();
+          successMessage.classList.add("show");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
